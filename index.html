@@ -1,0 +1,62 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permutations Generator</title>
+    <style>
+      body {
+        font-family: Consolas, sans-serif;
+        margin: 20px;
+      }
+      textarea {
+        width: 100%;
+        height: 100px;
+      }
+      button {
+        margin-top: 10px;
+      }
+      #result {
+        margin-top: 20px;
+        white-space: pre-wrap; /* Preserve whitespace and line breaks */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Comma-Separated Permutations Generator</h1>
+    <textarea id="inputString" placeholder="Enter comma-separated values (e.g., apple, banana, cherry)"></textarea>
+    <button id="generateButton">Generate Permutations</button>
+
+    <h2>Results:</h2>
+    <div id="result"></div>
+
+    <script>
+      function getPermutations(array) {
+        if (array.length === 0) return [[]];
+        const firstElement = array[0];
+        const rest = array.slice(1);
+        const permsWithoutFirst = getPermutations(rest);
+        const allPermutations = [];
+
+        for (const perm of permsWithoutFirst) {
+          for (let i = 0; i <= perm.length; i++) {
+            const permWithFirst = [...perm.slice(0, i), firstElement, ...perm.slice(i)];
+            allPermutations.push(permWithFirst);
+          }
+        }
+        return allPermutations;
+      }
+
+      function getAllOrders(inputString) {
+        const items = inputString.split(",").map((item) => item.trim());
+        const permutations = getPermutations(items);
+        return permutations.map((perm) => perm.join(",")).join("\n"); // Join each permutation into a string
+      }
+
+      document.getElementById("generateButton").addEventListener("click", function () {
+        const input = document.getElementById("inputString").value;
+        const result = getAllOrders(input);
+        document.getElementById("result").textContent = result;
+      });
+    </script>
+  </body>
+</html>
